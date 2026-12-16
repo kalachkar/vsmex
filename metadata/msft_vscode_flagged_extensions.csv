@@ -2879,3 +2879,5 @@ removed_list,2026-12-14,pink-slime.pink-slime,Impersonation,2026-12-14,yes,3,3.2
 removed_list,2026-12-14,tokyo-night.nvtokyo,Impersonation,2026-12-14,yes,1,0.0.1,2026-12-14
 removed_list,2026-12-16,FlazHostCom.flazhost-xpose,Malware,2026-12-16,yes,35,0.39.1,2026-12-16
 removed_list,2026-12-16,GateTestHQ.gatetest,Malware,2026-12-16,yes,3,1.1.4,2026-12-16
+removed_list,2026-12-16,mira-radfurt.agentic-tabs,Malware,2026-12-16,no,0,none,none
+removed_list,2026-12-16,staffquery.staff-coding,Malware,2026-12-16,yes,1,1.0.0,2026-12-16
