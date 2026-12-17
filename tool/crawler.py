@@ -2,6 +2,7 @@
 # crawler.py — Incremental VSIX sync (local filesystem)
 
 from __future__ import annotations
+import argparse
 import json
 import os
 import time
@@ -34,13 +35,15 @@ FLAGS = (0x1 | 0x2 | 0x4 | 0x8 | 0x20 | 0x80 | 0x100)
 def build_payload(page_number: int) -> dict:
     return {
         "filters": [{
+            # filterType 8 alone restricts to VS Code. Do not add a filterType 10
+            # (search text) criterion: since 2026-12-15 the search-text path serves
+            # a stale index (newest results stuck at 2026-12-03).
             "criteria": [
                 {"filterType": 8, "value": "Microsoft.VisualStudio.Code"},
-                {"filterType": 10, "value": 'target:"Microsoft.VisualStudio.Code"'}
             ],
             "pageNumber": page_number,
             "pageSize": config.PAGE_SIZE,
-            "sortBy": 10,
+            "sortBy": 1,    # LastUpdatedDate: strictly newest first (new versions and new extensions)
             "sortOrder": 0
         }],
         "flags": FLAGS
@@ -234,7 +237,15 @@ def _process_ext(ext, seen: set[str]):
     return "ok", rec, size if downloaded else 0
 
 # ========= Main =========
+EMPTY_PAGES_TO_STOP = 2   # incremental mode: stop after this many consecutive pages with nothing new
+
 def main():
+    parser = argparse.ArgumentParser(description="Incremental VSIX sync from the VS Code Marketplace")
+    parser.add_argument("--full", action="store_true",
+                        help="walk all pages (up to MAX_PAGES) instead of stopping once caught up")
+    args = parser.parse_args()
+    mode = "full" if args.full else "incremental"
+
     for d in [os.path.dirname(config.MASTER_METADATA_FILE),
               os.path.dirname(config.STATE_FILE),
               os.path.dirname(config.LOG_FILE),
@@ -246,7 +257,7 @@ def main():
 
     seen = load_seen_versions()
     print(f"Seen versions loaded: {len(seen)}")
-    log_line(f"RUN START seen={len(seen)}")
+    log_line(f"RUN START mode={mode} seen={len(seen)}")
 
     session = requests.Session()
     new_versions = skipped = errors = 0
@@ -254,6 +265,7 @@ def main():
     known_ext_keys = {vkey.rsplit("@", 1)[0] for vkey in seen}
     new_ext_keys: set[str] = set()
     newly_seen: set[str] = set()
+    empty_streak = 0
 
     try:
         for page in range(1, config.MAX_PAGES + 1):
@@ -275,6 +287,7 @@ def main():
 
             page_records: list[str] = []
             page_vkeys: list[str] = []
+            errors_before_page = errors
 
             with ThreadPoolExecutor(max_workers=config.DOWNLOAD_WORKERS) as executor:
                 futures = {executor.submit(_process_ext, ext, seen): ext for ext in items}
@@ -318,6 +331,19 @@ def main():
             print(f"-> Page {page}: processed {len(items)} | new={new_versions} skipped={skipped} errors={errors}")
             if len(items) < config.PAGE_SIZE:
                 print(f"-> Page {page} short; likely last page.")
+                break
+
+            # Results are sorted newest-first, so once whole pages contain nothing
+            # new we have caught up. A page with download errors never counts as
+            # empty, so failed versions are retried on the next pages/run.
+            if not page_records and errors == errors_before_page:
+                empty_streak += 1
+            else:
+                empty_streak = 0
+            if not args.full and empty_streak >= EMPTY_PAGES_TO_STOP:
+                msg = f"CAUGHT UP after page {page} ({empty_streak} consecutive pages with nothing new)"
+                print(f"-> {msg}")
+                log_line(msg)
                 break
             time.sleep(config.SLEEP_BETWEEN_CALLS)
 

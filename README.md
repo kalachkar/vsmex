@@ -76,6 +76,11 @@ python3 tool/crawler.py   # fetch new VSIXs from marketplace
 python3 tool/vsmex.py     # sync Microsoft's flagged lists → dataset + metadata
 ```
 
+The crawler walks the marketplace newest-first (by last update) and stops once it reaches versions it already has, so a regular run only reads a few pages. To walk every page instead (first run, backfill, or a periodic safety net):
+```bash
+python3 tool/crawler.py --full
+```
+
 For cron: `. ~/.vsmex_env && cd /path/to/vsmex/tool && python3 crawler.py`
 
 ## License

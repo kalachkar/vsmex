@@ -26,7 +26,7 @@ DATASET_EXTENSIONS_DIR = os.path.join(DATASET_DIR, "extensions")
 
 USE_UTC              = True
 PAGE_SIZE            = 1000       # extensions per marketplace API page
-MAX_PAGES            = 101        # max pages to fetch (101 * 1000 > full marketplace)
+MAX_PAGES            = 160        # max pages to fetch (160 * 1000 > full marketplace, ~158k in Dec 2026)
 SLEEP_BETWEEN_CALLS  = 0.25       # seconds between API requests
 MAX_RETRIES          = 5          # retries on transient failures
 RETRY_BACKOFF_BASE   = 0.75       # exponential backoff base (seconds)
