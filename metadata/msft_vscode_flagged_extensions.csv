@@ -2881,3 +2881,10 @@ removed_list,2026-12-16,FlazHostCom.flazhost-xpose,Malware,2026-12-16,yes,35,0.3
 removed_list,2026-12-16,GateTestHQ.gatetest,Malware,2026-12-16,yes,3,1.1.4,2026-12-16
 removed_list,2026-12-16,mira-radfurt.agentic-tabs,Malware,2026-12-16,no,0,none,none
 removed_list,2026-12-16,staffquery.staff-coding,Malware,2026-12-16,yes,1,1.0.0,2026-12-16
+removed_list,2026-12-21,boboan.xterminal,Untrustworthy,2026-12-18,no,0,none,none
+removed_list,2026-12-21,floookay.vscode-wpm-monitor,Impersonation,2026-12-19,yes,1,0.4.0,2026-12-21
+removed_list,2026-12-21,larry369.command-pocket,Untrustworthy,2026-12-20,yes,3,0.1.2,2026-12-21
+removed_list,2026-12-21,larry369.skills-pocket,Untrustworthy,2026-12-20,yes,1,0.1.0,2026-12-21
+removed_list,2026-12-21,nestjs.observe,Impersonation,2026-12-18,yes,1,0.1.0,2026-12-21
+removed_list,2026-12-21,nullm0nk.xlsx-csv-viewer,Untrustworthy,2026-12-17,yes,1,1.0.0,2026-12-21
+removed_list,2026-12-21,yasstake.dot-git-explorer,Untrustworthy,2026-12-20,yes,1,0.0.2,2026-12-21
