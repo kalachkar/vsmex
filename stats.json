@@ -1,16 +1,16 @@
 {
   "marketplace": {
-    "total_number_of_extensions": 263693,
-    "total_size_gb": 2572.17,
-    "last_sync": "2026-12-16 20:00:57",
-    "total_vsix_files": 157594
+    "total_number_of_extensions": 264690,
+    "total_size_gb": 2723.89,
+    "last_sync": "2026-12-21 08:02:11",
+    "total_vsix_files": 173286
   },
   "dataset": {
-    "total_flagged": 2882,
-    "total_captured": 5902,
-    "total_vsix_files": 5902,
-    "unique_extensions": 2387,
-    "total_size_gb": 71.17,
-    "last_sync": "2026-12-16 21:31:31"
+    "total_flagged": 2889,
+    "total_captured": 5910,
+    "total_vsix_files": 5910,
+    "unique_extensions": 2393,
+    "total_size_gb": 71.18,
+    "last_sync": "2026-12-21 09:31:17"
   }
 }
